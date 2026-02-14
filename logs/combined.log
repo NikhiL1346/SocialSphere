@@ -1,0 +1,70 @@
+2026-02-14 20:00:00 info: Server is running on port 5000
+2026-02-14 20:00:02 info: Server is running on port 5000
+2026-02-14 20:00:04 info: Server is running on port 5000
+2026-02-14 20:00:06 info: Server is running on port 5000
+2026-02-14 20:00:11 info: MongoDB connected: cluster-shard-00-01.dm2t9.mongodb.net
+2026-02-14 20:04:15 info: Server is running on port 5000
+2026-02-14 20:04:18 info: MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net
+2026-02-14 20:04:40 info: Server is running on port 5000
+2026-02-14 20:04:40 info: MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net
+2026-02-14 20:04:56 info: Server is running on port 5000
+2026-02-14 20:05:01 info: MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net
+2026-02-14 20:05:10 error: Error in login controller: Invalid username or password
+2026-02-14 20:05:11 error: Error in login controller: Invalid username or password
+2026-02-14 20:05:13 error: Error in login controller: Invalid username or password
+2026-02-14 20:08:38 info: Server is running on port 5000
+2026-02-14 20:08:41 info: MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net
+2026-02-14 20:08:44 info: Server is running on port 5000
+2026-02-14 20:08:49 info: MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net
+2026-02-14 20:08:52 info: Server is running on port 5000
+2026-02-14 20:08:52 info: MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net
+2026-02-14 20:10:53 info: Server is running on port 5000
+2026-02-14 20:10:59 info: MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net
+2026-02-14 20:11:11 info: Server is running on port 5000
+2026-02-14 20:11:13 info: MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net
+2026-02-14 20:11:24 error: Error in login controller: Invalid username or password
+2026-02-14 20:11:28 error: Error in login controller: Invalid username or password
+2026-02-14 20:11:29 error: Error in login controller: Invalid username or password
+2026-02-14 20:17:50 info: Server is running on port 5000
+2026-02-14 20:17:53 info: MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net
+2026-02-14 20:18:01 error: Error in login controller: Invalid username or password
+2026-02-14 20:18:24 error: Error in login controller: Invalid username or password
+2026-02-14 20:18:25 error: Error in login controller: Invalid username or password
+2026-02-14 20:18:30 error: Error in login controller: Invalid username or password
+2026-02-14 20:19:37 error: Error in login controller: Invalid username or password
+2026-02-14 20:19:58 info: User signed up: test
+2026-02-14 20:19:59 info: A user connected: mF92srw649CBc0BYAAAB
+2026-02-14 22:35:36 [info] : Server is running on port 5000 {"metadata":{}}
+2026-02-14 22:35:37 [info] : A user connected: 3VP8T29SZXyfmMrPAAAB {"metadata":{}}
+2026-02-14 22:35:39 [info] : MongoDB connected: cluster-shard-00-01.dm2t9.mongodb.net {"metadata":{}}
+2026-02-14 22:39:57 [info] : A user connected: lSLZcJSqFg3kHsSfAAAD {"metadata":{}}
+2026-02-14 22:39:58 [info] : User disconnected: 3VP8T29SZXyfmMrPAAAB {"metadata":{}}
+2026-02-14 22:39:58 [info] : A user connected: acPQxH7f9hm45V1bAAAF {"metadata":{}}
+2026-02-14 22:40:09 [info] : User disconnected: acPQxH7f9hm45V1bAAAF {"metadata":{}}
+2026-02-14 22:40:12 [info] : A user connected: b4Fu1dsoVKiOBZ9gAAAH {"metadata":{}}
+2026-02-14 22:41:07 [info] : User disconnected: lSLZcJSqFg3kHsSfAAAD {"metadata":{}}
+2026-02-14 22:41:08 [info] : User disconnected: b4Fu1dsoVKiOBZ9gAAAH {"metadata":{}}
+2026-02-14 22:41:09 [info] : A user connected: gaMixHTdrPbIWefnAAAJ {"metadata":{}}
+2026-02-14 22:41:11 [info] : A user connected: jNb7M2-PpMzqF7v4AAAL {"metadata":{}}
+2026-02-14 22:42:12 [info] : User disconnected: jNb7M2-PpMzqF7v4AAAL {"metadata":{}}
+2026-02-14 22:48:46 [info] : Server is running on port 5010 {"metadata":{}}
+2026-02-14 22:48:51 [info] : MongoDB connected: cluster-shard-00-01.dm2t9.mongodb.net {"metadata":{}}
+2026-02-14 22:54:06 [info] : Server is running on port 5000 {"metadata":{}}
+2026-02-14 22:54:06 [info] : A user connected: 9CF8RG9HzdwRIp32AAAC {"metadata":{}}
+2026-02-14 22:54:06 [info] : A user connected: iAk5nyfUQVT7xIbeAAAD {"metadata":{}}
+2026-02-14 22:54:11 [info] : MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net {"metadata":{}}
+2026-02-14 22:54:19 [info] : Server is running on port 5000 {"metadata":{}}
+2026-02-14 22:54:19 [info] : A user connected: L3SIhh8iM_xRgYVDAAAC {"metadata":{}}
+2026-02-14 22:54:19 [info] : A user connected: dA6Nr9uHKrVNa-ICAAAD {"metadata":{}}
+2026-02-14 22:54:21 [info] : MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net {"metadata":{}}
+2026-02-14 22:54:32 [info] : Server is running on port 5000 {"metadata":{}}
+2026-02-14 22:54:35 [info] : A user connected: C4S3MIXRgCGrdxVqAAAC {"metadata":{}}
+2026-02-14 22:54:35 [info] : A user connected: 8d29Wj8t-ITt6gKzAAAD {"metadata":{}}
+2026-02-14 22:54:38 [info] : MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net {"metadata":{}}
+2026-02-14 22:55:19 [info] : User disconnected: 8d29Wj8t-ITt6gKzAAAD {"metadata":{}}
+2026-02-14 22:55:22 [info] : A user connected: U4n0BqlrJM85ZsQ2AAAF {"metadata":{}}
+2026-02-14 22:57:40 [info] : User disconnected: C4S3MIXRgCGrdxVqAAAC {"metadata":{}}
+2026-02-14 22:57:45 [info] : User disconnected: U4n0BqlrJM85ZsQ2AAAF {"metadata":{}}
+2026-02-14 23:01:21 [info] : Server is running on port 5000 {"metadata":{}}
+2026-02-14 23:01:23 [info] : MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net {"metadata":{}}
+2026-02-14 23:02:12 [info] : A user connected: JrcWP9KZWPpLak36AAAB {"metadata":{}}
