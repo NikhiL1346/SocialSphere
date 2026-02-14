@@ -1,10 +1,5 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-const mongoose_1 = __importDefault(require("mongoose"));
-const userSchema = new mongoose_1.default.Schema({
+import mongoose from "mongoose";
+const userSchema = new mongoose.Schema({
     username: {
         type: String,
         required: true,
@@ -26,14 +21,14 @@ const userSchema = new mongoose_1.default.Schema({
     },
     followers: [
         {
-            type: mongoose_1.default.Schema.Types.ObjectId,
+            type: mongoose.Schema.Types.ObjectId,
             ref: "User",
             default: [],
         },
     ],
     following: [
         {
-            type: mongoose_1.default.Schema.Types.ObjectId,
+            type: mongoose.Schema.Types.ObjectId,
             ref: "User",
             default: [],
         },
@@ -56,11 +51,11 @@ const userSchema = new mongoose_1.default.Schema({
     },
     likedPosts: [
         {
-            type: mongoose_1.default.Schema.Types.ObjectId,
+            type: mongoose.Schema.Types.ObjectId,
             ref: "Post",
             default: [],
         },
     ],
 }, { timestamps: true });
-const User = mongoose_1.default.model("User", userSchema);
-exports.default = User;
+const User = mongoose.model("User", userSchema);
+export default User;
