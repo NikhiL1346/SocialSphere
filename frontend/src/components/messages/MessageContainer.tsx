@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSocketContext } from "../../context/SocketContext";
+import useListenMessages from "../../hooks/useListenMessages";
 import MessageInput from "./MessageInput";
 import Message from "./Message";
 import { IoArrowBack } from "react-icons/io5";
@@ -29,22 +30,36 @@ const MessageContainer = ({ selectedConversation, onBack }: MessageContainerProp
 		enabled: !!selectedConversation,
 	});
 
+	useListenMessages();
+	const [isTyping, setIsTyping] = useState(false);
+
 	useEffect(() => {
 		if (socket && selectedConversation) {
-			const handleNewMessage = (newMessage: MessageType) => {
-				if (newMessage.senderId === selectedConversation._id) {
-					queryClient.setQueryData<MessageType[]>(["messages", selectedConversation._id], (oldMessages) => {
-						return [...(oldMessages || []), newMessage];
-					});
-				}
+			const handleTyping = (senderId: string) => {
+				if (senderId === selectedConversation._id) setIsTyping(true);
+			};
+			const handleStopTyping = (senderId: string) => {
+				if (senderId === selectedConversation._id) setIsTyping(false);
 			};
 
-			socket.on("newMessage", handleNewMessage);
+			socket.on("typing", handleTyping);
+			socket.on("stopTyping", handleStopTyping);
+
 			return () => {
-				socket.off("newMessage", handleNewMessage);
+				socket.off("typing", handleTyping);
+				socket.off("stopTyping", handleStopTyping);
 			};
 		}
-	}, [socket, selectedConversation, queryClient]);
+	}, [socket, selectedConversation]);
+
+	useEffect(() => {
+		if (messages) {
+			const timer = setTimeout(() => {
+				lastMessageRef.current?.scrollIntoView({ behavior: "smooth" });
+			}, 100);
+			return () => clearTimeout(timer);
+		}
+	}, [messages]);
 
 	useEffect(() => {
 		if (messages) {
@@ -57,14 +72,14 @@ const MessageContainer = ({ selectedConversation, onBack }: MessageContainerProp
 
 	if (!selectedConversation) {
 		return (
-			<div className='hidden md:flex flex-1 flex-col items-center justify-center text-center p-8 bg-[#0a0a0a]'>
-				<div className='w-20 h-20 bg-white/5 rounded-[2.5rem] flex items-center justify-center mb-6 border border-white/10'>
-					<svg className='w-10 h-10 text-gray-600' fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<div className='hidden md:flex flex-1 flex-col items-center justify-center text-center p-10 bg-[#0a0a0a]'>
+				<div className='w-24 h-24 bg-white/5 rounded-[2.5rem] flex items-center justify-center mb-8 border border-white/10'>
+					<svg className='w-12 h-12 text-gray-600' fill="none" stroke="currentColor" viewBox="0 0 24 24">
 						<path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
 					</svg>
 				</div>
-				<h2 className='text-2xl font-black text-white/90 mb-2'>Communication Hub</h2>
-				<p className='text-gray-500 font-medium max-w-xs'>Select a connection from your sphere to start sharing moments.</p>
+				<h2 className='text-3xl font-black text-white/90 mb-3'>Communication Hub</h2>
+				<p className='text-gray-500 font-bold max-w-xs text-base'>Select a connection from your sphere to start sharing moments.</p>
 			</div>
 		);
 	}
@@ -77,17 +92,17 @@ const MessageContainer = ({ selectedConversation, onBack }: MessageContainerProp
 					<button onClick={onBack} className='md:hidden p-2 hover:bg-white/5 rounded-xl transition-all active:scale-90 text-gray-400'>
 						<IoArrowBack size={20} />
 					</button>
-					<div className='flex items-center gap-3'>
+					<div className='flex items-center gap-4'>
 						<div className='relative'>
 							<img
 								src={selectedConversation.profileImg || "/avatar-placeholder.png"}
-								className='w-11 h-11 rounded-xl ring-2 ring-white/5 object-cover'
+								className='w-13 h-13 rounded-2xl ring-2 ring-white/10 object-cover'
 								alt={selectedConversation.fullName}
 							/>
 						</div>
 						<div className='flex flex-col'>
-							<span className='font-black text-[15px] text-white leading-tight'>{selectedConversation.fullName}</span>
-							<span className='text-xs font-bold text-gray-500 tracking-wide'>@{selectedConversation.username}</span>
+							<span className='font-black text-lg text-white leading-tight'>{selectedConversation.fullName}</span>
+							<span className='text-sm font-bold text-gray-500 tracking-wide'>@{selectedConversation.username}</span>
 						</div>
 					</div>
 				</div>
@@ -120,6 +135,19 @@ const MessageContainer = ({ selectedConversation, onBack }: MessageContainerProp
 					</div>
 				)}
 			</div>
+
+			{isTyping && (
+				<div className='px-4 pb-2'>
+					<div className='flex items-center gap-2 text-gray-500 text-xs font-bold animate-pulse'>
+						<div className="flex gap-1">
+							<div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+							<div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+							<div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce"></div>
+						</div>
+						{selectedConversation.fullName} is typing...
+					</div>
+				</div>
+			)}
 
 			<div className='p-4 bg-black/40 backdrop-blur-sm'>
 				<MessageInput receiverId={selectedConversation._id} />

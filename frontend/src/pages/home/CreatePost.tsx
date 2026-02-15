@@ -4,6 +4,7 @@ import { IoCloseSharp } from "react-icons/io5";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
 import { User } from "../../types";
+import { motion, AnimatePresence } from "framer-motion";
 
 const CreatePost = () => {
 	const [text, setText] = useState("");
@@ -41,9 +42,10 @@ const CreatePost = () => {
 			toast.success("Sphere shared successfully!", {
 				icon: '🚀',
 				style: {
-					borderRadius: '12px',
+					borderRadius: '16px',
 					background: '#1A1A1A',
 					color: '#fff',
+					border: '1px solid rgba(255,255,255,0.1)'
 				},
 			});
 			queryClient.invalidateQueries({ queryKey: ["posts"] });
@@ -71,73 +73,100 @@ const CreatePost = () => {
 	};
 
 	return (
-		<div className='glass-card p-4 flex gap-4 bg-white/5 backdrop-blur-md'>
+		<motion.div
+			initial={{ opacity: 0, y: 20 }}
+			animate={{ opacity: 1, y: 0 }}
+			className='glass-card p-10 flex gap-8 bg-white/[0.03] backdrop-blur-3xl relative overflow-hidden group'
+		>
+			<div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
 			<div className='flex-shrink-0'>
-				<img
-					src={authUser?.profileImg || "/avatar-placeholder.png"}
-					className='w-11 h-11 rounded-xl object-cover ring-2 ring-white/5'
-					alt="User"
-				/>
+				<div className="profile-ring">
+					<img
+						src={authUser?.profileImg || "/avatar-placeholder.png"}
+						className='w-16 h-16 rounded-full object-cover ring-4 ring-black'
+						alt="User"
+					/>
+				</div>
 			</div>
 
-			<form className='flex-grow flex flex-col gap-3' onSubmit={handleSubmit}>
+			<form className='flex-grow flex flex-col gap-6 relative z-10' onSubmit={handleSubmit}>
 				<textarea
-					className='w-full bg-transparent border-none text-[17px] focus:ring-0 placeholder-white/30 resize-none min-h-[60px] custom-scrollbar'
-					placeholder="What's happening in your sphere?"
+					className='w-full bg-transparent border-none text-2xl focus:ring-0 placeholder-white/20 resize-none min-h-[100px] custom-scrollbar font-medium tracking-tight'
+					placeholder="Enlighten the sphere..."
 					value={text}
 					onChange={(e) => setText(e.target.value)}
 				/>
 
-				{img && (
-					<div className='relative w-full group'>
-						<button
-							type="button"
-							className='absolute top-2 right-2 z-10 p-1.5 bg-black/60 backdrop-blur-md rounded-lg text-white opacity-0 group-hover:opacity-100 transition-opacity'
-							onClick={() => {
-								setImg(null);
-								if (imgRef.current) imgRef.current.value = "";
-							}}
+				<AnimatePresence>
+					{img && (
+						<motion.div
+							initial={{ scale: 0.9, opacity: 0 }}
+							animate={{ scale: 1, opacity: 1 }}
+							exit={{ scale: 0.9, opacity: 0 }}
+							className='relative w-full group/img rounded-[2rem] overflow-hidden border border-white/10'
 						>
-							<IoCloseSharp className='w-5 h-5' />
-						</button>
-						<img
-							src={img}
-							className='w-full max-h-96 object-cover rounded-xl border border-white/10'
-							alt="Selected"
-						/>
-					</div>
-				)}
+							<button
+								type="button"
+								className='absolute top-4 right-4 z-10 p-2.5 bg-black/60 backdrop-blur-xl rounded-2xl text-white opacity-0 group-hover/img:opacity-100 transition-all hover:bg-red-500/80 shadow-2xl'
+								onClick={() => {
+									setImg(null);
+									if (imgRef.current) imgRef.current.value = "";
+								}}
+							>
+								<IoCloseSharp className='w-6 h-6' />
+							</button>
+							<img
+								src={img}
+								className='w-full max-h-[500px] object-cover transition-transform duration-700 group-hover/img:scale-105'
+								alt="Selected"
+							/>
+						</motion.div>
+					)}
+				</AnimatePresence>
 
-				<div className='flex justify-between items-center pt-3 border-t border-white/5'>
-					<div className='flex gap-1'>
-						<button
+				<div className='flex justify-between items-center pt-6 border-t border-white/5'>
+					<div className='flex gap-2'>
+						<motion.button
+							whileHover={{ scale: 1.1, backgroundColor: "rgba(59, 130, 246, 0.1)" }}
+							whileTap={{ scale: 0.9 }}
 							type="button"
-							className='p-2 hover:bg-blue-500/10 rounded-xl text-blue-500 transition-all duration-200 active:scale-90 group'
+							className='p-4 rounded-2xl text-blue-500 transition-all group/btn'
 							onClick={() => imgRef.current?.click()}
 						>
-							<CiImageOn className='w-6 h-6 group-hover:scale-110 transition-transform' />
-						</button>
+							<CiImageOn className='w-8 h-8 group-hover/btn:scale-110 transition-transform' />
+						</motion.button>
 						<input type='file' accept='image/*' hidden ref={imgRef} onChange={handleImgChange} />
 					</div>
 
-					<button
+					<motion.button
+						whileHover={{ scale: 1.05 }}
+						whileTap={{ scale: 0.95 }}
 						type="submit"
 						disabled={isPending || (!text.trim() && !img)}
-						className='btn-primary-modern flex items-center gap-2 py-2 px-6 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100'
+						className='btn-primary-modern flex items-center gap-3 py-4 px-10 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 shadow-2xl'
 					>
 						{isPending ? (
 							<>
-								<div className='w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin' />
-								<span>Sharing...</span>
+								<div className='w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin' />
+								<span className="font-black">SYNCING...</span>
 							</>
 						) : (
-							"Sphere"
+							<span className="font-black underline-offset-4 decoration-2">SPHERE</span>
 						)}
-					</button>
+					</motion.button>
 				</div>
-				{isError && <div className='text-red-500 text-sm mt-1 px-1'>{error.message}</div>}
+				{isError && (
+					<motion.div
+						initial={{ opacity: 0, y: -10 }}
+						animate={{ opacity: 1, y: 0 }}
+						className='text-red-400 text-sm font-black uppercase tracking-widest mt-2 px-1'
+					>
+						{error.message}
+					</motion.div>
+				)}
 			</form>
-		</div>
+		</motion.div>
 	);
 };
 

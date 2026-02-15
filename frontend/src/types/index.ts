@@ -38,6 +38,7 @@ export interface Message {
     image?: string;
     createdAt: string;
     updatedAt: string;
+    shouldShake?: boolean;
 }
 
 export interface Notification {

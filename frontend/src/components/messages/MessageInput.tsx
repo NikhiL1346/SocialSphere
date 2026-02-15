@@ -3,6 +3,7 @@ import { IoSend } from "react-icons/io5";
 import { BsFillImageFill } from "react-icons/bs";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
+import { useSocketContext } from "../../context/SocketContext";
 import { Message as MessageType } from "../../types";
 
 interface MessageInputProps {
@@ -14,6 +15,22 @@ const MessageInput = ({ receiverId }: MessageInputProps) => {
 	const [image, setImage] = useState<string | null>(null);
 	const imgRef = useRef<HTMLInputElement>(null);
 	const queryClient = useQueryClient();
+	const { socket } = useSocketContext();
+	const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+	const handleTyping = (e: ChangeEvent<HTMLInputElement>) => {
+		setText(e.target.value);
+
+		if (!socket) return;
+
+		socket.emit("typing", receiverId);
+
+		if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+
+		typingTimeoutRef.current = setTimeout(() => {
+			socket.emit("stopTyping", receiverId);
+		}, 2000);
+	};
 
 	const { mutate: sendMessage, isPending } = useMutation({
 		mutationFn: async ({ text, image }: { text: string; image: string | null }) => {
@@ -80,7 +97,7 @@ const MessageInput = ({ receiverId }: MessageInputProps) => {
 				</div>
 			)}
 
-			<div className='flex items-center gap-3 bg-white/[0.03] border border-white/5 rounded-[1.5rem] p-1.5 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all'>
+			<div className='flex items-center gap-4 bg-white/[0.03] border border-white/5 rounded-[2rem] p-2 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all'>
 				<input
 					type='file'
 					className='hidden'
@@ -90,29 +107,29 @@ const MessageInput = ({ receiverId }: MessageInputProps) => {
 				/>
 				<button
 					type='button'
-					className='p-2.5 hover:bg-white/5 rounded-2xl transition-all text-blue-500 active:scale-90'
+					className='p-3 hover:bg-white/5 rounded-2xl transition-all text-blue-500 active:scale-90'
 					onClick={() => imgRef.current?.click()}
 				>
-					<BsFillImageFill size={20} />
+					<BsFillImageFill size={24} />
 				</button>
 
 				<input
 					type='text'
-					className='flex-1 bg-transparent text-white px-2 py-2.5 focus:outline-none text-[15px] placeholder-gray-600'
+					className='flex-1 bg-transparent text-white px-2 py-3 focus:outline-none text-[17px] font-medium placeholder-gray-600'
 					placeholder='Share a sphere...'
 					value={text}
-					onChange={(e) => setText(e.target.value)}
+					onChange={handleTyping}
 				/>
 
 				<button
 					type='submit'
 					disabled={isPending || (!text.trim() && !image)}
-					className='p-3 bg-gradient-to-br from-blue-500 to-indigo-600 hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] rounded-2xl text-white transition-all disabled:opacity-50 disabled:scale-100 active:scale-90'
+					className='p-3.5 bg-gradient-to-br from-blue-500 to-indigo-600 hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] rounded-2xl text-white transition-all disabled:opacity-50 disabled:scale-100 active:scale-90'
 				>
 					{isPending ? (
-						<div className='w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin' />
+						<div className='w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin' />
 					) : (
-						<IoSend size={18} />
+						<IoSend size={22} />
 					)}
 				</button>
 			</div>

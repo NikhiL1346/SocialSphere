@@ -1,9 +1,10 @@
+import { motion, AnimatePresence } from "framer-motion";
 import X2Svg from "../svgs/X2";
-import { MdHomeFilled } from "react-icons/md";
-import { IoNotifications, IoSearchSharp } from "react-icons/io5";
+import { MdHomeFilled, MdExplore } from "react-icons/md";
+import { IoNotifications, IoSearchSharp, IoChatbubbleEllipses } from "react-icons/io5";
 import { FaUser } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
-import { BiLogOut, BiMessageDetail } from "react-icons/bi";
+import { BiLogOut } from "react-icons/bi";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { useState, useEffect } from "react";
@@ -68,126 +69,171 @@ const Sidebar = () => {
 
 	const navItems = [
 		{ icon: MdHomeFilled, label: "Home", href: "/", active: location.pathname === "/" },
+		{ icon: MdExplore, label: "Explore", href: "/", active: false },
 		{ icon: IoNotifications, label: "Notifications", href: "/notifications", active: location.pathname === "/notifications" },
-		{ icon: BiMessageDetail, label: "Messages", href: "/messages", active: location.pathname === "/messages" },
+		{ icon: IoChatbubbleEllipses, label: "Messages", href: "/messages", active: location.pathname === "/messages" },
 		{ icon: FaUser, label: "Profile", href: `/profile/${authUser?.username}`, active: location.pathname === `/profile/${authUser?.username}` },
 	];
 
 	return (
-		<div className='flex flex-col h-screen sticky top-0 px-4 py-6 w-full'>
-			<div className='flex items-center gap-3 px-4 mb-10'>
-				<div className='w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20'>
-					<X2Svg className='w-6 h-6 fill-white' />
+		<div className='flex flex-col h-screen sticky top-0 px-6 py-8 w-full select-none'>
+			<div className='flex items-center gap-4 px-2 mb-10 group cursor-pointer'>
+				<motion.div
+					whileHover={{ rotate: 5, scale: 1.05 }}
+					whileTap={{ scale: 0.95 }}
+					className='w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-900/20'
+				>
+					<X2Svg className='w-7 h-7 fill-white' />
+				</motion.div>
+				<div className='hidden lg:flex flex-col'>
+					<span className='text-2xl font-bold text-white tracking-tight leading-none'>
+						Sphere
+					</span>
+					<span className='text-[10px] font-bold text-blue-500 tracking-widest uppercase mt-1 opacity-80'>
+						Social Engine
+					</span>
 				</div>
-				<span className='text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400 hidden lg:block'>
-					Sphere
-				</span>
 			</div>
 
-			<nav className='flex-grow space-y-2'>
-				{navItems.map((item) => (
-					<Link
-						key={item.label}
-						to={item.href}
-						className={`flex items-center gap-4 px-4 py-3 rounded-2xl transition-all duration-200 group
-                            ${item.active
-								? "bg-white/10 text-white"
-								: "text-gray-400 hover:bg-white/5 hover:text-white"}`}
-					>
-						<item.icon className={`w-6 h-6 transition-transform duration-200 group-hover:scale-110 ${item.active ? "text-blue-500" : ""}`} />
-						<span className='text-[17px] font-medium hidden lg:block'>{item.label}</span>
-					</Link>
-				))}
+			<nav className='flex-grow space-y-3'>
+				{navItems.map((item) => {
+					const isSearch = item.label === "Explore";
+					const content = (
+						<motion.div
+							whileHover={{ x: 5 }}
+							whileTap={{ scale: 0.98 }}
+							className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 group relative overflow-hidden
+                                ${item.active
+									? "bg-white/[0.08] text-white border border-white/10"
+									: "text-gray-400 hover:text-white hover:bg-white/[0.03] border border-transparent"}`}
+						>
+							{item.active && (
+								<motion.div
+									layoutId="sidebar-active"
+									className="absolute inset-y-2 left-0 w-1 bg-blue-500 rounded-full"
+								/>
+							)}
+							<item.icon className={`w-7 h-7 transition-all duration-200 ${item.active ? "text-blue-500" : "group-hover:text-blue-400"}`} />
+							<span className={`text-lg font-bold hidden lg:block tracking-tight ${item.active ? "text-white" : "opacity-90"}`}>
+								{item.label}
+							</span>
+						</motion.div>
+					);
 
-				<button
-					onClick={() => setOverlay(true)}
-					className='w-full flex items-center gap-4 px-4 py-3 rounded-2xl text-gray-400 hover:bg-white/5 hover:text-white transition-all duration-200 group'
-				>
-					<IoSearchSharp className='w-6 h-6 transition-transform duration-200 group-hover:scale-110' />
-					<span className='text-[17px] font-medium hidden lg:block'>Search</span>
-				</button>
+					return isSearch ? (
+						<div key={item.label} onClick={() => setOverlay(true)} className="cursor-pointer">
+							{content}
+						</div>
+					) : (
+						<Link key={item.label} to={item.href}>
+							{content}
+						</Link>
+					);
+				})}
 			</nav>
 
 			{authUser && (
-				<div className='mt-auto pt-6 border-t border-white/5'>
-					<div className='flex items-center justify-between gap-3 p-3 rounded-2xl hover:bg-white/5 transition-all duration-200'>
-						<Link to={`/profile/${authUser.username}`} className='flex items-center gap-3 min-w-0'>
-							<img
-								src={authUser.profileImg || "/avatar-placeholder.png"}
-								className='w-10 h-10 rounded-xl object-cover ring-2 ring-white/5'
-								alt='profile'
-							/>
+				<div className='mt-auto pt-8 border-t border-white/5'>
+					<motion.div
+						whileHover={{ backgroundColor: "rgba(255,255,255,0.05)" }}
+						className='flex items-center justify-between gap-3 p-4 rounded-xl transition-all duration-200'
+					>
+						<Link to={`/profile/${authUser.username}`} className='flex items-center gap-4 min-w-0'>
+							<div className="profile-ring">
+								<img
+									src={authUser.profileImg || "/avatar-placeholder.png"}
+									className='w-10 h-10 rounded-full object-cover ring-2 ring-black'
+									alt='profile'
+								/>
+							</div>
 							<div className='hidden lg:block min-w-0'>
-								<p className='text-sm font-bold truncate'>{authUser.fullName}</p>
-								<p className='text-xs text-gray-500 truncate'>@{authUser.username}</p>
+								<p className='text-base font-bold truncate leading-tight'>{authUser.fullName}</p>
+								<p className='text-xs font-medium text-gray-500 truncate mt-0.5'>@{authUser.username}</p>
 							</div>
 						</Link>
-						<button
+						<motion.button
+							whileHover={{ scale: 1.1, color: "#f87171" }}
+							whileTap={{ scale: 0.9 }}
 							onClick={() => logout()}
-							className='p-2 hover:bg-white/10 rounded-lg text-gray-500 hover:text-red-400 transition-colors'
+							className='p-2 text-gray-500 transition-colors'
 						>
-							<BiLogOut className='w-5 h-5' />
-						</button>
-					</div>
+							<BiLogOut className='w-6 h-6' />
+						</motion.button>
+					</motion.div>
 				</div>
 			)}
 
 			{/* Modern Search Overlay */}
-			{showOverlay && (
-				<div
-					className='fixed inset-0 z-[100] flex items-start justify-center pt-20 px-4 animate-in fade-in duration-200'
-					onClick={() => setOverlay(false)}
-				>
-					<div className='absolute inset-0 bg-black/60 backdrop-blur-sm' />
-					<div
-						className='glass-card w-full max-w-xl h-[500px] flex flex-col p-4 relative'
-						onClick={(e) => e.stopPropagation()}
+			<AnimatePresence>
+				{showOverlay && (
+					<motion.div
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						exit={{ opacity: 0 }}
+						className='fixed inset-0 z-[100] flex items-start justify-center pt-20 px-4'
+						onClick={() => setOverlay(false)}
 					>
-						<div className='relative mb-4'>
-							<IoSearchSharp className='absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5' />
-							<input
-								autoFocus
-								type='text'
-								value={searchQuery}
-								onChange={(e) => setSearchQuery(e.target.value)}
-								className='input-modern pl-12 h-12 text-base'
-								placeholder='Search spheres...'
-							/>
-						</div>
+						<motion.div
+							initial={{ scale: 0.9, opacity: 0 }}
+							animate={{ scale: 1, opacity: 1 }}
+							exit={{ scale: 0.9, opacity: 0 }}
+							className='absolute inset-0 bg-black/80 backdrop-blur-xl'
+						/>
+						<motion.div
+							initial={{ y: 20, opacity: 0 }}
+							animate={{ y: 0, opacity: 1 }}
+							exit={{ y: 20, opacity: 0 }}
+							className='glass-card w-full max-w-xl h-[500px] flex flex-col p-6 relative'
+							onClick={(e) => e.stopPropagation()}
+						>
+							<div className='relative mb-6'>
+								<IoSearchSharp className='absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 w-6 h-6' />
+								<input
+									autoFocus
+									type='text'
+									value={searchQuery}
+									onChange={(e) => setSearchQuery(e.target.value)}
+									className='input-modern pl-14 h-14 text-lg'
+									placeholder='Search spheres...'
+								/>
+							</div>
 
-						<div className='flex-grow overflow-y-auto custom-scrollbar space-y-2'>
-							{isLoadingResults ? (
-								<div className='flex items-center justify-center h-40'>
-									<div className='w-6 h-6 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin' />
-								</div>
-							) : searchResults.length > 0 ? (
-								searchResults.map((user) => (
-									<Link
-										key={user._id}
-										to={`/profile/${user.username}`}
-										onClick={() => setOverlay(false)}
-										className='flex items-center gap-4 p-3 rounded-xl hover:bg-white/5 transition-all duration-200 active:scale-[0.98]'
-									>
-										<img
-											src={user.profileImg || "/avatar-placeholder.png"}
-											className='w-12 h-12 rounded-xl object-cover ring-1 ring-white/10'
-											alt={user.username}
-										/>
-										<div className='flex-grow min-w-0'>
-											<p className='font-bold text-sm'>{user.fullName}</p>
-											<p className='text-xs text-gray-500'>@{user.username}</p>
-										</div>
-									</Link>
-								))
-							) : searchQuery && (
-								<div className='text-center py-10'>
-									<p className='text-gray-500 text-sm'>No users matching "{searchQuery}"</p>
-								</div>
-							)}
-						</div>
-					</div>
-				</div>
-			)}
+							<div className='flex-grow overflow-y-auto custom-scrollbar space-y-3 pr-2'>
+								{isLoadingResults ? (
+									<div className='flex items-center justify-center h-40'>
+										<div className='w-8 h-8 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin' />
+									</div>
+								) : searchResults.length > 0 ? (
+									searchResults.map((user) => (
+										<Link
+											key={user._id}
+											to={`/profile/${user.username}`}
+											onClick={() => setOverlay(false)}
+											className='flex items-center gap-5 p-4 rounded-2xl hover:bg-white/[0.05] border border-transparent hover:border-white/5 transition-all duration-300 active:scale-[0.98] group'
+										>
+											<div className="profile-ring opacity-50 group-hover:opacity-100 transition-opacity">
+												<img
+													src={user.profileImg || "/avatar-placeholder.png"}
+													className='w-12 h-12 rounded-full object-cover ring-2 ring-black'
+													alt={user.username}
+												/>
+											</div>
+											<div className='flex-grow min-w-0'>
+												<p className='font-black text-base leading-tight'>{user.fullName}</p>
+												<p className='text-xs font-black text-gray-500 uppercase tracking-widest mt-0.5'>@{user.username}</p>
+											</div>
+										</Link>
+									))
+								) : searchQuery && (
+									<div className='text-center py-10'>
+										<p className='text-gray-500 font-bold'>No users matching "{searchQuery}"</p>
+									</div>
+								)}
+							</div>
+						</motion.div>
+					</motion.div>
+				)}
+			</AnimatePresence>
 		</div>
 	);
 };

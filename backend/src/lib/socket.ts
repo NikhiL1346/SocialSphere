@@ -32,6 +32,20 @@ io.on("connection", (socket: Socket) => {
     // io.emit() is used to send events to all the connected clients
     io.emit("getOnlineUsers", Object.keys(userSocketMap));
 
+    socket.on("typing", (receiverId: string) => {
+        const receiverSocketId = userSocketMap[receiverId];
+        if (receiverSocketId) {
+            io.to(receiverSocketId).emit("typing", userId);
+        }
+    });
+
+    socket.on("stopTyping", (receiverId: string) => {
+        const receiverSocketId = userSocketMap[receiverId];
+        if (receiverSocketId) {
+            io.to(receiverSocketId).emit("stopTyping", userId);
+        }
+    });
+
     socket.on("disconnect", () => {
         logger.info(`User disconnected: ${socket.id}`);
         delete userSocketMap[userId];

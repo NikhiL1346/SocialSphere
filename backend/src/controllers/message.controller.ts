@@ -2,9 +2,17 @@ import { Request, Response } from "express";
 import messageService from "../services/message.service.js";
 import logger from "../utils/logger.js";
 
+import { getReceiverSocketId, io } from "../lib/socket.js";
+
 export const sendMessage = async (req: Request, res: Response) => {
     try {
         const newMessage = await messageService.sendMessage(req.user?._id as string, req.params.id as string, req.body);
+        
+        const receiverSocketId = getReceiverSocketId(req.params.id);
+        if (receiverSocketId) {
+            io.to(receiverSocketId).emit("newMessage", newMessage);
+        }
+
         logger.info(`User ${req.user?.username} sent a message to ${req.params.id}`);
         res.status(201).json(newMessage);
     } catch (error: any) {

@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import HomePage from "./pages/home/HomePage";
 import LoginPage from "./pages/auth/login/LoginPage";
 import SignUpPage from "./pages/auth/signup/SignUpPage";
@@ -13,8 +13,10 @@ import { Toaster } from "react-hot-toast";
 import { useQuery } from "@tanstack/react-query";
 import LoadingSpinner from "./components/common/LoadingSpinner";
 import { User } from "./types";
+import { motion, AnimatePresence } from "framer-motion";
 
 function App() {
+	const location = useLocation();
 	const { data: authUser, isLoading } = useQuery<User | null>({
 		queryKey: ["authUser"],
 		queryFn: async () => {
@@ -42,30 +44,41 @@ function App() {
 	}
 
 	return (
-		<div className='flex min-h-screen bg-black text-white selection:bg-blue-500/30'>
-			<div className='flex max-w-[1440px] mx-auto w-full relative'>
-				{/* Sidebar - Fixed/Sticky depending on implementation */}
+		<div className='flex min-h-screen bg-black text-white selection:bg-blue-500/30 overflow-x-hidden font-outfit'>
+			<div className='flex max-w-[1920px] mx-auto w-full relative'>
+				{/* High-Fidelity Sidebar */}
 				{authUser && (
-					<div className='hidden md:flex w-20 lg:w-72 flex-shrink-0'>
+					<div className='hidden md:flex w-24 lg:w-[350px] flex-shrink-0 border-r border-white/5'>
 						<Sidebar />
 					</div>
 				)}
 
-				{/* Main Content Area */}
-				<main className='flex-grow border-x border-white/5 min-h-screen pb-20 md:pb-0'>
-					<Routes>
-						<Route path='/' element={authUser ? <HomePage /> : <Navigate to='/login' />} />
-						<Route path='/login' element={!authUser ? <LoginPage /> : <Navigate to='/' />} />
-						<Route path='/signup' element={!authUser ? <SignUpPage /> : <Navigate to='/' />} />
-						<Route path='/notifications' element={authUser ? <NotificationPage /> : <Navigate to='/login' />} />
-						<Route path='/profile/:username' element={authUser ? <ProfilePage /> : <Navigate to='/login' />} />
-						<Route path='/messages' element={authUser ? <MessagesPage /> : <Navigate to='/login' />} />
-					</Routes>
+				{/* Dynamic Main Stage */}
+				<main className='flex-grow min-h-screen pb-20 md:pb-0 relative'>
+					<AnimatePresence mode='wait'>
+						<motion.div
+							key={location.pathname}
+							initial={{ opacity: 0, x: 20 }}
+							animate={{ opacity: 1, x: 0 }}
+							exit={{ opacity: 0, x: -20 }}
+							transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+							className='h-full'
+						>
+							<Routes location={location}>
+								<Route path='/' element={authUser ? <HomePage /> : <Navigate to='/login' />} />
+								<Route path='/login' element={!authUser ? <LoginPage /> : <Navigate to='/' />} />
+								<Route path='/signup' element={!authUser ? <SignUpPage /> : <Navigate to='/' />} />
+								<Route path='/notifications' element={authUser ? <NotificationPage /> : <Navigate to='/login' />} />
+								<Route path='/profile/:username' element={authUser ? <ProfilePage /> : <Navigate to='/login' />} />
+								<Route path='/messages' element={authUser ? <MessagesPage /> : <Navigate to='/login' />} />
+							</Routes>
+						</motion.div>
+					</AnimatePresence>
 				</main>
 
-				{/* Right Panel - Hidden on smaller screens */}
+				{/* High-Fidelity Right Orbit */}
 				{authUser && (
-					<div className='hidden xl:block w-80 flex-shrink-0 border-l border-white/5'>
+					<div className='hidden xl:block w-[450px] flex-shrink-0 border-l border-white/5'>
 						<RightPanel />
 					</div>
 				)}
@@ -78,6 +91,8 @@ function App() {
 							color: '#fff',
 							border: '1px solid rgba(255,255,255,0.1)',
 							backdropFilter: 'blur(10px)',
+							borderRadius: '16px',
+							fontFamily: 'Outfit, sans-serif'
 						},
 					}}
 				/>

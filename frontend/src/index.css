@@ -3,25 +3,25 @@
 @tailwind utilities;
 
 :root {
-    --glass-bg: rgba(255, 255, 255, 0.05);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --glass-blur: blur(12px);
+    --glass-bg: rgba(255, 255, 255, 0.02);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --glass-blur: blur(10px);
     --accent-primary: #3b82f6;
-    /* Modern Blue */
     --accent-secondary: #8b5cf6;
-    /* Modern Violet */
+    --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
 }
 
 [data-theme='dark'] {
-    --glass-bg: rgba(0, 0, 0, 0.2);
-    --glass-border: rgba(255, 255, 255, 0.05);
+    --glass-bg: rgba(0, 0, 0, 0.3);
+    --glass-border: rgba(255, 255, 255, 0.03);
 }
 
 body {
     @apply antialiased scroll-smooth;
-    background-color: #000;
-    color: #fff;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #050505;
+    color: #e5e5e5;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    letter-spacing: -0.01em;
 }
 
 .glass-morphism {
@@ -29,27 +29,38 @@ body {
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    box-shadow: var(--card-shadow);
 }
 
 .glass-card {
-    @apply glass-morphism rounded-2xl transition-all duration-300;
+    @apply glass-morphism rounded-3xl transition-colors duration-300 overflow-hidden relative border border-white/5;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+    pointer-events: none;
 }
 
 .glass-card:hover {
-    border-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
 }
 
 .btn-primary-modern {
-    @apply bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-2 px-6 rounded-xl hover:shadow-lg hover:shadow-blue-500/20 active:scale-95 transition-all duration-200;
+    @apply bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 text-base tracking-normal flex items-center justify-center gap-2 shadow-lg shadow-blue-900/20;
 }
 
 .input-modern {
-    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all duration-200;
+    @apply w-full bg-white/[0.03] border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500/50 focus:bg-white/[0.05] transition-all duration-300 text-base placeholder-white/20 font-normal;
 }
 
-/* Custom Scrollbar */
+.profile-ring {
+    @apply p-[2px] rounded-full bg-gradient-to-tr from-gray-700 via-gray-600 to-gray-700;
+}
+
 ::-webkit-scrollbar {
     width: 6px;
 }
@@ -60,9 +71,23 @@ body {
 
 ::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
+    border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.2);
+}
+
+.text-gradient {
+    @apply text-white font-bold;
+}
+
+.text-accent-gradient {
+    @apply text-blue-400 font-bold;
+}
+
+.bg-mesh {
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.05) 0, transparent 40%),
+        radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.05) 0, transparent 40%);
 }
