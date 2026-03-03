@@ -113,3 +113,151 @@
 2026-02-15 19:34:53 [info] : A user connected: H0E8SRWzLIYRr36zAAAB {"metadata":{}}
 2026-02-15 20:12:47 [info] : User disconnected: H0E8SRWzLIYRr36zAAAB {"metadata":{}}
 2026-02-15 20:12:47 [info] : A user connected: xs9bcJOZUxsQ6aMYAAAD {"metadata":{}}
+2026-02-21 00:15:12 [info] : Server is running on port 5000 {"metadata":{}}
+2026-02-21 00:15:14 [info] : MongoDB connected: cluster-shard-00-01.dm2t9.mongodb.net {"metadata":{}}
+2026-02-21 00:15:22 [info] : A user connected: TnYtkEhjXS7VofFSAAAB {"metadata":{}}
+2026-02-21 00:15:31 [info] : User disconnected: TnYtkEhjXS7VofFSAAAB {"metadata":{}}
+2026-02-21 00:15:31 [info] : A user connected: jQGsmsmZf40SfWV9AAAD {"metadata":{}}
+2026-03-02 11:39:12 [info] : Server is running on port 5000 {"metadata":{}}
+2026-03-02 11:39:14 [info] : MongoDB connected: cluster-shard-00-01.dm2t9.mongodb.net {"metadata":{}}
+2026-03-02 11:39:44 [info] : A user connected: GpGi249DfARJ1udvAAAB {"metadata":{}}
+2026-03-02 20:39:05 [info] : Server is running on port 5000 {"metadata":{}}
+2026-03-02 20:39:07 [info] : MongoDB connected: cluster-shard-00-02.dm2t9.mongodb.net {"metadata":{}}
+2026-03-02 20:39:25 [error] : Error in login controller: Invalid username or password {"metadata":{}}
+2026-03-02 20:39:28 [error] : Error in login controller: Invalid username or password {"metadata":{}}
+2026-03-02 20:39:29 [error] : Error in login controller: Invalid username or password {"metadata":{}}
+2026-03-02 20:39:29 [error] : Error in login controller: Invalid username or password {"metadata":{}}
+2026-03-02 20:39:33 [error] : Error in login controller: Invalid username or password {"metadata":{}}
+2026-03-02 21:11:55 [info] : Server is running on port 5000 {"metadata":{}}
+2026-03-02 21:11:56 [info] : MongoDB connected: cluster-shard-00-01.dm2t9.mongodb.net {"metadata":{}}
+2026-03-02 21:14:48 [info] : User signed up: testuser {"metadata":{}}
+2026-03-02 21:14:48 [info] : A user connected: rgbT4Zt-G7OJ5VgGAAAB {"metadata":{}}
+2026-03-02 21:15:29 [info] : User testuser created a post {"metadata":{}}
+2026-03-02 21:16:02 [info] : User testuser liked/unliked post 69a5b099baee87901d548fac {"metadata":{}}
+2026-03-02 21:16:33 [info] : User disconnected: rgbT4Zt-G7OJ5VgGAAAB {"metadata":{}}
+2026-03-02 21:16:33 [info] : A user connected: Jo4912suaLaIdzvSAAAD {"metadata":{}}
+2026-03-02 21:16:37 [info] : User disconnected: Jo4912suaLaIdzvSAAAD {"metadata":{}}
+2026-03-02 21:16:37 [info] : A user connected: eeDEY37YXRljTVYdAAAF {"metadata":{}}
+2026-03-02 21:19:15 [info] : User testuser sent a message to 69908b96822c96b8ee463c8a {"metadata":{}}
+2026-03-02 21:19:41 [info] : User disconnected: eeDEY37YXRljTVYdAAAF {"metadata":{}}
+2026-03-02 21:19:42 [info] : A user connected: O597tNyduyzqiu3VAAAH {"metadata":{}}
+2026-03-02 21:19:56 [info] : User testuser performed follow/unfollow on 69908b96822c96b8ee463c8a {"metadata":{}}
+2026-03-02 21:19:57 [info] : User disconnected: O597tNyduyzqiu3VAAAH {"metadata":{}}
+2026-03-02 21:19:57 [info] : A user connected: sl19RMsLY5dGtdaDAAAJ {"metadata":{}}
+2026-03-02 21:26:49 [info] : Server is running on port 5000 {"metadata":{}}
+2026-03-02 21:26:49 [info] : A user connected: ssj9q6DBBBfOfe18AAAB {"metadata":{}}
+2026-03-02 21:26:50 [info] : MongoDB connected: cluster-shard-00-01.dm2t9.mongodb.net {"metadata":{}}
+2026-03-02 21:27:30 [info] : User disconnected: ssj9q6DBBBfOfe18AAAB {"metadata":{}}
+2026-03-02 21:27:30 [info] : A user connected: _rBp-sxxFfk9xYoqAAAD {"metadata":{}}
+2026-03-02 21:31:49 [info] : User disconnected: _rBp-sxxFfk9xYoqAAAD {"metadata":{}}
+2026-03-02 21:31:49 [info] : A user connected: Bqzy_e6BF1ldh8YbAAAF {"metadata":{}}
+2026-03-02 21:32:24 [info] : User disconnected: Bqzy_e6BF1ldh8YbAAAF {"metadata":{}}
+2026-03-02 21:32:25 [info] : A user connected: 1wZD2sQLhPHhUXqCAAAH {"metadata":{}}
+2026-03-02 21:32:40 [info] : User disconnected: 1wZD2sQLhPHhUXqCAAAH {"metadata":{}}
+2026-03-02 21:32:41 [info] : A user connected: 2PYBV_g8TZBaLlZwAAAJ {"metadata":{}}
+2026-03-02 21:33:40 [info] : User disconnected: 2PYBV_g8TZBaLlZwAAAJ {"metadata":{}}
+2026-03-02 21:33:40 [info] : A user connected: JqQ0Dpsvhua2BJGWAAAL {"metadata":{}}
+2026-03-02 21:35:20 [info] : Server is running on port 5000 {"metadata":{}}
+2026-03-02 21:35:20 [info] : A user connected: Ehsyj30ZE1eXZA_KAAAB {"metadata":{}}
+2026-03-02 21:35:23 [info] : MongoDB connected: cluster-shard-00-02.dm2t9.mongodb.net {"metadata":{}}
+2026-03-02 21:35:26 [info] : User disconnected: Ehsyj30ZE1eXZA_KAAAB {"metadata":{}}
+2026-03-02 21:35:26 [info] : A user connected: 78C5tftsLIo7HbaYAAAD {"metadata":{}}
+2026-03-02 21:35:57 [info] : A user connected: aB3_A4lzEkOnATi3AAAF {"metadata":{}}
+2026-03-02 21:36:59 [info] : User disconnected: aB3_A4lzEkOnATi3AAAF {"metadata":{}}
+2026-03-02 21:36:59 [info] : A user connected: Balp2g2IRu-ab-z-AAAH {"metadata":{}}
+2026-03-02 21:37:31 [info] : User disconnected: Balp2g2IRu-ab-z-AAAH {"metadata":{}}
+2026-03-02 21:37:32 [info] : A user connected: eK7Im3vXXyZBsVR8AAAJ {"metadata":{}}
+2026-03-02 21:39:31 [info] : User testuser commented on post 69a5b099baee87901d548fac {"metadata":{}}
+2026-03-02 21:41:03 [info] : User disconnected: eK7Im3vXXyZBsVR8AAAJ {"metadata":{}}
+2026-03-02 21:41:03 [info] : A user connected: oqTvUhAbMvFaFu63AAAL {"metadata":{}}
+2026-03-02 21:41:42 [info] : User disconnected: oqTvUhAbMvFaFu63AAAL {"metadata":{}}
+2026-03-02 21:41:42 [info] : A user connected: kEr-dl9fLrjBqbGfAAAN {"metadata":{}}
+2026-03-02 21:42:08 [info] : User disconnected: kEr-dl9fLrjBqbGfAAAN {"metadata":{}}
+2026-03-02 21:42:09 [info] : A user connected: MlXx-fkmbaqeLEzDAAAP {"metadata":{}}
+2026-03-02 21:42:29 [info] : User disconnected: MlXx-fkmbaqeLEzDAAAP {"metadata":{}}
+2026-03-02 21:42:29 [info] : A user connected: 6zHEWoPQIpoojIrGAAAR {"metadata":{}}
+2026-03-02 21:43:39 [info] : User disconnected: 6zHEWoPQIpoojIrGAAAR {"metadata":{}}
+2026-03-02 21:43:39 [info] : A user connected: SWaHYFr6qLVvDaPUAAAT {"metadata":{}}
+2026-03-02 21:43:44 [info] : User disconnected: SWaHYFr6qLVvDaPUAAAT {"metadata":{}}
+2026-03-02 21:43:44 [info] : A user connected: 54S46vC4DbHm24xUAAAV {"metadata":{}}
+2026-03-02 21:43:59 [info] : User disconnected: 54S46vC4DbHm24xUAAAV {"metadata":{}}
+2026-03-02 21:44:00 [info] : A user connected: VA0dmRNFtuLl1i5qAAAX {"metadata":{}}
+2026-03-02 21:44:24 [info] : User disconnected: VA0dmRNFtuLl1i5qAAAX {"metadata":{}}
+2026-03-02 21:44:25 [info] : A user connected: UpER3BwxszB1QbgMAAAZ {"metadata":{}}
+2026-03-02 21:45:07 [info] : Server is running on port 5000 {"metadata":{}}
+2026-03-02 21:45:07 [info] : A user connected: kIv3kDq6i86RseDGAAAC {"metadata":{}}
+2026-03-02 21:45:07 [info] : A user connected: xVdEFHuAELVVPcNsAAAD {"metadata":{}}
+2026-03-02 21:45:08 [info] : MongoDB connected: cluster-shard-00-01.dm2t9.mongodb.net {"metadata":{}}
+2026-03-02 21:45:48 [info] : User disconnected: xVdEFHuAELVVPcNsAAAD {"metadata":{}}
+2026-03-02 21:45:48 [info] : A user connected: bgoOeWPhH83VicJ0AAAF {"metadata":{}}
+2026-03-02 21:46:55 [info] : User disconnected: kIv3kDq6i86RseDGAAAC {"metadata":{}}
+2026-03-02 21:46:55 [info] : A user connected: GHXkc1Af_u1eb_SAAAAH {"metadata":{}}
+2026-03-02 21:46:58 [info] : User disconnected: GHXkc1Af_u1eb_SAAAAH {"metadata":{}}
+2026-03-02 21:46:58 [info] : A user connected: Q04eQvD-vGTurmWGAAAJ {"metadata":{}}
+2026-03-02 21:48:56 [info] : User disconnected: bgoOeWPhH83VicJ0AAAF {"metadata":{}}
+2026-03-02 21:48:56 [info] : User disconnected: Q04eQvD-vGTurmWGAAAJ {"metadata":{}}
+2026-03-02 21:49:32 [info] : A user connected: b7ZTnYOVRpDyI31aAAAL {"metadata":{}}
+2026-03-02 21:49:36 [info] : A user connected: Qi0Rwct0NzXtv2bpAAAN {"metadata":{}}
+2026-03-02 21:49:36 [info] : A user connected: A06fuGEtndwkGWH6AAAP {"metadata":{}}
+2026-03-02 21:49:42 [info] : User disconnected: Qi0Rwct0NzXtv2bpAAAN {"metadata":{}}
+2026-03-02 21:49:42 [info] : User disconnected: A06fuGEtndwkGWH6AAAP {"metadata":{}}
+2026-03-02 21:50:05 [info] : User disconnected: b7ZTnYOVRpDyI31aAAAL {"metadata":{}}
+2026-03-02 21:50:05 [info] : A user connected: vG9E15Nt0Stirp2wAAAR {"metadata":{}}
+2026-03-02 21:50:53 [info] : User testuser sent a message to 69908b96822c96b8ee463c8a {"metadata":{}}
+2026-03-02 21:51:04 [info] : User disconnected: vG9E15Nt0Stirp2wAAAR {"metadata":{}}
+2026-03-02 21:51:04 [info] : A user connected: u--gTBfE9u9TIO4-AAAT {"metadata":{}}
+2026-03-02 21:52:09 [info] : Server is running on port 5000 {"metadata":{}}
+2026-03-02 21:52:09 [info] : A user connected: fR1fGCOYg7IMSOyAAAAB {"metadata":{}}
+2026-03-02 21:52:10 [info] : MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net {"metadata":{}}
+2026-03-02 21:53:07 [info] : User disconnected: fR1fGCOYg7IMSOyAAAAB {"metadata":{}}
+2026-03-02 21:53:07 [info] : A user connected: ZLkalY7JY6WjavfSAAAD {"metadata":{}}
+2026-03-02 21:53:47 [info] : User disconnected: ZLkalY7JY6WjavfSAAAD {"metadata":{}}
+2026-03-02 21:53:48 [info] : A user connected: bzQ6rJ6mPgtW7k2BAAAF {"metadata":{}}
+2026-03-02 21:54:32 [info] : User disconnected: bzQ6rJ6mPgtW7k2BAAAF {"metadata":{}}
+2026-03-02 21:54:32 [info] : A user connected: WLIr4sWdr01zyoURAAAH {"metadata":{}}
+2026-03-02 21:55:28 [info] : Server is running on port 5000 {"metadata":{}}
+2026-03-02 21:55:28 [info] : A user connected: _1Vnz32eud60x6z_AAAB {"metadata":{}}
+2026-03-02 21:55:29 [info] : MongoDB connected: cluster-shard-00-01.dm2t9.mongodb.net {"metadata":{}}
+2026-03-02 21:56:18 [info] : User disconnected: _1Vnz32eud60x6z_AAAB {"metadata":{}}
+2026-03-02 21:57:37 [info] : A user connected: HSTFDwF1bUHvxyp0AAAD {"metadata":{}}
+2026-03-02 21:58:01 [info] : A user connected: VG867pLdTotKnLa7AAAF {"metadata":{}}
+2026-03-02 21:59:53 [info] : User disconnected: VG867pLdTotKnLa7AAAF {"metadata":{}}
+2026-03-02 21:59:53 [info] : A user connected: Lm91Ogs2ZCXlY5r8AAAH {"metadata":{}}
+2026-03-02 22:01:51 [info] : User disconnected: Lm91Ogs2ZCXlY5r8AAAH {"metadata":{}}
+2026-03-02 22:01:51 [info] : A user connected: QfnAilmefQUMKsnIAAAJ {"metadata":{}}
+2026-03-02 22:02:04 [info] : User disconnected: QfnAilmefQUMKsnIAAAJ {"metadata":{}}
+2026-03-02 22:02:05 [info] : A user connected: Hlz9WwWVr5sw4Tc3AAAL {"metadata":{}}
+2026-03-02 22:03:58 [info] : User disconnected: Hlz9WwWVr5sw4Tc3AAAL {"metadata":{}}
+2026-03-02 22:03:58 [info] : A user connected: 2nI0ldVKkRz9apCQAAAN {"metadata":{}}
+2026-03-02 22:04:19 [info] : User disconnected: 2nI0ldVKkRz9apCQAAAN {"metadata":{}}
+2026-03-02 22:04:19 [info] : A user connected: O9gBkK09cGI6R2nVAAAP {"metadata":{}}
+2026-03-02 22:04:31 [info] : User disconnected: O9gBkK09cGI6R2nVAAAP {"metadata":{}}
+2026-03-02 22:04:32 [info] : A user connected: WQwyfvFZ2giTsCMqAAAR {"metadata":{}}
+2026-03-02 22:06:33 [info] : Server is running on port 5000 {"metadata":{}}
+2026-03-02 22:06:34 [info] : MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net {"metadata":{}}
+2026-03-02 22:06:36 [info] : A user connected: 9VBm12sQzZ5wc8NsAAAB {"metadata":{}}
+2026-03-02 22:06:36 [info] : A user connected: jDS5kB5ywz2A3ZEpAAAD {"metadata":{}}
+2026-03-02 22:06:52 [info] : User disconnected: jDS5kB5ywz2A3ZEpAAAD {"metadata":{}}
+2026-03-02 22:06:52 [info] : A user connected: hnaHtc_kBP7_iBiaAAAF {"metadata":{}}
+2026-03-03 19:31:09 [info] : Server is running on port 5000 {"metadata":{}}
+2026-03-03 19:31:11 [info] : MongoDB connected: cluster-shard-00-00.dm2t9.mongodb.net {"metadata":{}}
+2026-03-03 19:31:16 [info] : A user connected: DNWXaRm5lGe9zUGgAAAB {"metadata":{}}
+2026-03-03 19:32:56 [info] : User disconnected: DNWXaRm5lGe9zUGgAAAB {"metadata":{}}
+2026-03-03 19:32:56 [info] : A user connected: 4hLASaglP7aFt83sAAAD {"metadata":{}}
+2026-03-03 19:33:46 [info] : User disconnected: 4hLASaglP7aFt83sAAAD {"metadata":{}}
+2026-03-03 19:33:46 [info] : A user connected: odE6bTh_NBlanckbAAAF {"metadata":{}}
+2026-03-03 19:45:47 [info] : User disconnected: odE6bTh_NBlanckbAAAF {"metadata":{}}
+2026-03-03 19:45:47 [info] : A user connected: repXtedgiMWblV1MAAAH {"metadata":{}}
+2026-03-03 19:53:06 [info] : User disconnected: repXtedgiMWblV1MAAAH {"metadata":{}}
+2026-03-03 19:53:07 [info] : A user connected: JPsSP93n7Vs13p5kAAAJ {"metadata":{}}
+2026-03-03 19:53:22 [info] : User disconnected: JPsSP93n7Vs13p5kAAAJ {"metadata":{}}
+2026-03-03 19:53:22 [info] : A user connected: QEiybu66l4xQgT80AAAL {"metadata":{}}
+2026-03-03 20:43:36 [info] : A user connected: 9iqFs68NJrhRm1xwAAAN {"metadata":{}}
+2026-03-03 20:46:14 [info] : User disconnected: 9iqFs68NJrhRm1xwAAAN {"metadata":{}}
+2026-03-03 20:46:15 [info] : A user connected: 3V1VwZtfn4Hu5_-GAAAP {"metadata":{}}
+2026-03-03 20:49:52 [info] : A user connected: EWh6EVQcE03ojUt-AAAR {"metadata":{}}
+2026-03-03 21:02:24 [info] : User disconnected: EWh6EVQcE03ojUt-AAAR {"metadata":{}}
+2026-03-03 21:02:24 [info] : A user connected: 6d1DETpZFh6f7dYVAAAT {"metadata":{}}
+2026-03-03 21:02:58 [info] : User disconnected: 6d1DETpZFh6f7dYVAAAT {"metadata":{}}
+2026-03-03 21:03:00 [info] : User disconnected: 3V1VwZtfn4Hu5_-GAAAP {"metadata":{}}
+2026-03-03 21:03:02 [info] : User disconnected: QEiybu66l4xQgT80AAAL {"metadata":{}}

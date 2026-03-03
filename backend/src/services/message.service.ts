@@ -55,7 +55,33 @@ class MessageService {
     }
 
     async getUsersForSidebar(loggedInUserId: string) {
-        return await User.find({ _id: { $ne: loggedInUserId } }).select("-password");
+        // Find conversations the user is part of
+        const conversations: any[] = await Conversation.find({
+            participants: loggedInUserId,
+        }).populate("participants", "-password");
+
+        // Extract the participant to show in the sidebar
+        const usersWithConversations = conversations.map((conv) => {
+            const participants = conv.participants;
+            // If it's a self-conversation (both are me), return me
+            if (participants.length === 2 && participants[0]._id.toString() === participants[1]._id.toString()) {
+                return participants[0];
+            }
+            // Otherwise, find the other person
+            return participants.find((p: any) => p._id.toString() !== loggedInUserId.toString());
+        }).filter(Boolean);
+
+        // If no conversations yet, return all users including self
+        if (usersWithConversations.length === 0) {
+            const allUsers = await User.find({})
+                .select("-password")
+                .limit(30)
+                .sort({ createdAt: -1 });
+            return allUsers;
+        }
+
+        // Ensure current user is included if they have a self-conversation
+        return usersWithConversations;
     }
 }
 

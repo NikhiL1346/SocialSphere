@@ -22,6 +22,9 @@ const Post = ({ post }: PostProps) => {
 	const isMyPost = authUser?._id === post.user._id;
 	const formattedDate = formatPostDate(post.createdAt);
 
+	const [optimisticLikes, setOptimisticLikes] = useState(post.likes);
+	const [isOptimisticallyLiked, setIsOptimisticallyLiked] = useState(isLiked);
+
 	const { mutate: deletePost, isPending: isDeleting } = useMutation({
 		mutationFn: async () => {
 			try {
@@ -76,6 +79,9 @@ const Post = ({ post }: PostProps) => {
 			}
 		},
 		onSuccess: (updatedLikes) => {
+			setOptimisticLikes(updatedLikes);
+			setIsOptimisticallyLiked(authUser ? updatedLikes.includes(authUser._id) : false);
+
 			queryClient.setQueryData<PostType[]>(["posts"], (oldData) => {
 				if (!oldData) return [];
 				return oldData.map((p) => {
@@ -180,7 +186,9 @@ const Post = ({ post }: PostProps) => {
 					)}
 
 					<div className='flex items-center justify-between pt-3 border-t border-white/5'>
-						<button
+						<motion.button
+							whileHover={{ scale: 1.1, color: "#60a5fa" }}
+							whileTap={{ scale: 0.9 }}
 							onClick={() => (document.getElementById("comments_modal" + post._id) as HTMLDialogElement).showModal()}
 							className='flex items-center gap-2 text-gray-500 hover:text-blue-400 transition-all group/btn py-2'
 						>
@@ -188,25 +196,41 @@ const Post = ({ post }: PostProps) => {
 								<FaRegComment size={18} />
 							</div>
 							<span className='text-sm font-medium'>{post.comments.length}</span>
-						</button>
+						</motion.button>
 
-						<button
+						<motion.button
+							whileHover={{ scale: 1.1, color: "#10b981" }}
+							whileTap={{ scale: 0.9, rotate: 180 }}
 							onClick={() => !isReposting && rePost()}
 							className='flex items-center gap-2 text-gray-500 hover:text-emerald-400 transition-all group/btn py-2'
 						>
 							<div className='p-2 group-hover/btn:bg-emerald-400/10 rounded-full transition-all'>
 								{isReposting ? <LoadingSpinner size='sm' /> : <BiRepost size={22} />}
 							</div>
-						</button>
+						</motion.button>
 
-						<button
-							onClick={() => !isLiking && likePost()}
-							className={`flex items-center gap-2 transition-all group/btn py-2 ${isLiked ? "text-rose-500" : "text-gray-500 hover:text-rose-500"}`}
+						<motion.button
+							whileHover={{ scale: 1.1 }}
+							whileTap={{ scale: 0.8 }}
+							onClick={() => {
+								if (!isLiking && authUser) {
+									// Optimistic update
+									const newIsLiked = !isOptimisticallyLiked;
+									setIsOptimisticallyLiked(newIsLiked);
+									setOptimisticLikes(prev =>
+										newIsLiked
+											? [...prev, authUser._id]
+											: prev.filter(id => id !== authUser._id)
+									);
+									likePost();
+								}
+							}}
+							className={`flex items-center gap-2 transition-all group/btn py-2 ${isOptimisticallyLiked ? "text-rose-500" : "text-gray-500 hover:text-rose-500"}`}
 						>
 							<div className='p-2 group-hover/btn:bg-rose-500/10 rounded-full transition-all'>
 								{isLiking ? <LoadingSpinner size='sm' /> : (
-									<div className="transform transition-transform active:scale-75">
-										{isLiked ? (
+									<div className="transform transition-transform">
+										{isOptimisticallyLiked ? (
 											<FaHeart size={18} className="fill-rose-500" />
 										) : (
 											<FaRegHeart size={18} />
@@ -214,8 +238,8 @@ const Post = ({ post }: PostProps) => {
 									</div>
 								)}
 							</div>
-							<span className='text-sm font-medium'>{post.likes.length}</span>
-						</button>
+							<span className='text-sm font-medium'>{optimisticLikes.length}</span>
+						</motion.button>
 					</div>
 				</div>
 			</div>

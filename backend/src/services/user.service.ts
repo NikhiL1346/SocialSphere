@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import { v2 as cloudinary } from "cloudinary";
 import User from "../models/user.model.js";
 import Notification from "../models/notification.model.js";
+import { getReceiverSocketId, io } from "../lib/socket.js";
 import mongoose from "mongoose";
 
 class UserService {
@@ -39,6 +40,12 @@ class UserService {
                 to: userIdToModify,
             });
             await newNotification.save();
+
+            const receiverSocketId = getReceiverSocketId(userIdToModify);
+            if (receiverSocketId) {
+                io.to(receiverSocketId).emit("newNotification", newNotification);
+            }
+
             return { message: "User followed successfully" };
         }
     }

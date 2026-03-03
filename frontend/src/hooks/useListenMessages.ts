@@ -35,6 +35,8 @@ const useListenMessages = () => {
             }
 
 			queryClient.setQueryData<Message[]>(["messages", newMessage.senderId], (oldMessages) => {
+				const isDuplicate = oldMessages?.some((m) => m._id === newMessage._id);
+				if (isDuplicate) return oldMessages;
 				return [...(oldMessages || []), newMessage];
 			});
 		});

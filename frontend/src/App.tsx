@@ -5,6 +5,7 @@ import SignUpPage from "./pages/auth/signup/SignUpPage";
 import NotificationPage from "./pages/notification/NotificationPage";
 import ProfilePage from "./pages/profile/ProfilePage";
 import MessagesPage from "./pages/messages/MessagesPage";
+import useListenNotifications from "./hooks/useListenNotifications";
 
 import Sidebar from "./components/common/Sidebar";
 import RightPanel from "./components/common/RightPanel";
@@ -35,6 +36,9 @@ function App() {
 		retry: false,
 	});
 
+	// Real-time Notification Listener
+	useListenNotifications();
+
 	if (isLoading) {
 		return (
 			<div className='h-screen flex justify-center items-center bg-black'>
@@ -55,25 +59,16 @@ function App() {
 
 				{/* Dynamic Main Stage */}
 				<main className='flex-grow min-h-screen pb-20 md:pb-0 relative'>
-					<AnimatePresence mode='wait'>
-						<motion.div
-							key={location.pathname}
-							initial={{ opacity: 0, x: 20 }}
-							animate={{ opacity: 1, x: 0 }}
-							exit={{ opacity: 0, x: -20 }}
-							transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-							className='h-full'
-						>
-							<Routes location={location}>
-								<Route path='/' element={authUser ? <HomePage /> : <Navigate to='/login' />} />
-								<Route path='/login' element={!authUser ? <LoginPage /> : <Navigate to='/' />} />
-								<Route path='/signup' element={!authUser ? <SignUpPage /> : <Navigate to='/' />} />
-								<Route path='/notifications' element={authUser ? <NotificationPage /> : <Navigate to='/login' />} />
-								<Route path='/profile/:username' element={authUser ? <ProfilePage /> : <Navigate to='/login' />} />
-								<Route path='/messages' element={authUser ? <MessagesPage /> : <Navigate to='/login' />} />
-							</Routes>
-						</motion.div>
-					</AnimatePresence>
+					<div className='h-full'>
+						<Routes>
+							<Route path='/' element={authUser ? <HomePage /> : <Navigate to='/login' />} />
+							<Route path='/login' element={!authUser ? <LoginPage /> : <Navigate to='/' />} />
+							<Route path='/signup' element={!authUser ? <SignUpPage /> : <Navigate to='/' />} />
+							<Route path='/notifications' element={authUser ? <NotificationPage /> : <Navigate to='/login' />} />
+							<Route path='/profile/:username' element={authUser ? <ProfilePage /> : <Navigate to='/login' />} />
+							<Route path='/messages' element={authUser ? <MessagesPage /> : <Navigate to='/login' />} />
+						</Routes>
+					</div>
 				</main>
 
 				{/* High-Fidelity Right Orbit */}

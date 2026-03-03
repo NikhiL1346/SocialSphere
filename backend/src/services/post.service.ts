@@ -2,6 +2,7 @@ import { v2 as cloudinary } from "cloudinary";
 import Post from "../models/post.model.js";
 import User from "../models/user.model.js";
 import Notification from "../models/notification.model.js";
+import { getReceiverSocketId, io } from "../lib/socket.js";
 
 class PostService {
     async createPost(userId: string, postData: any) {
@@ -53,18 +54,26 @@ class PostService {
         const post: any = await Post.findById(postId);
         if (!post) throw new Error("Post not found");
 
-        const comment = { user: userId, text };
-        post.comments.push(comment);
+        		const comment = { user: userId, text };
+		post.comments.push(comment);
 
-        const notification = new Notification({
-            from: userId,
-            to: post.user,
-            type: "like", // This should probably be "comment" but keeping it for now as per original code or fixing it
-        });
-        await notification.save();
-        await post.save();
+		// Only notify if commenter is not the post owner
+		if (post.user.toString() !== userId.toString()) {
+			const notification = new Notification({
+				from: userId,
+				to: post.user,
+				type: "comment",
+			});
+			await notification.save();
 
-        return post;
+			const receiverSocketId = getReceiverSocketId(post.user.toString());
+			if (receiverSocketId) {
+				io.to(receiverSocketId).emit("newNotification", notification);
+			}
+		}
+		await post.save();
+
+		return post;
     }
 
     async likeUnlikePost(postId: string, userId: string) {
@@ -93,70 +102,82 @@ class PostService {
             });
             await notification.save();
 
+            const receiverSocketId = getReceiverSocketId(post.user.toString());
+            if (receiverSocketId) {
+                io.to(receiverSocketId).emit("newNotification", notification);
+            }
+
             return post.likes;
         }
     }
 
-    async getAllPosts() {
-        return await Post.find()
-            .sort({ createdAt: -1 })
-            .populate({
-                path: "user",
-                select: "-password",
-            })
-            .populate({
-                path: "comments.user",
-                select: "-password",
-            });
+    async getAllPosts(page: number = 1, limit: number = 20) {
+        const skip = (page - 1) * limit;
+        const [posts, total] = await Promise.all([
+            Post.find()
+                .sort({ createdAt: -1 })
+                .skip(skip)
+                .limit(limit)
+                .populate({ path: "user", select: "-password" })
+                .populate({ path: "comments.user", select: "-password" }),
+            Post.countDocuments(),
+        ]);
+        return { posts, total, page, limit, hasMore: skip + posts.length < total };
     }
 
-    async getLikedPosts(userId: string) {
+    async getLikedPosts(userId: string, page: number = 1, limit: number = 20) {
         const user: any = await User.findById(userId);
         if (!user) throw new Error("User not found");
 
-        return await Post.find({ _id: { $in: user.likedPosts } })
-            .populate({
-                path: "user",
-                select: "-password",
-            })
-            .populate({
-                path: "comments.user",
-                select: "-password",
-            });
+        const skip = (page - 1) * limit;
+        const filter = { _id: { $in: user.likedPosts } };
+        const [posts, total] = await Promise.all([
+            Post.find(filter)
+                .sort({ createdAt: -1 })
+                .skip(skip)
+                .limit(limit)
+                .populate({ path: "user", select: "-password" })
+                .populate({ path: "comments.user", select: "-password" }),
+            Post.countDocuments(filter),
+        ]);
+        return { posts, total, page, limit, hasMore: skip + posts.length < total };
     }
 
-    async getFollowingPosts(userId: string) {
+    async getFollowingPosts(userId: string, page: number = 1, limit: number = 20) {
         const user: any = await User.findById(userId);
         if (!user) throw new Error("User not found");
 
         const following = user.following;
-
-        return await Post.find({ user: { $in: following } })
-            .sort({ createdAt: -1 })
-            .populate({
-                path: "user",
-                select: "-password",
-            })
-            .populate({
-                path: "comments.user",
-                select: "-password",
-            });
+        const skip = (page - 1) * limit;
+        const filter = { user: { $in: following } };
+        const [posts, total] = await Promise.all([
+            Post.find(filter)
+                .sort({ createdAt: -1 })
+                .skip(skip)
+                .limit(limit)
+                .populate({ path: "user", select: "-password" })
+                .populate({ path: "comments.user", select: "-password" }),
+            Post.countDocuments(filter),
+        ]);
+        return { posts, total, page, limit, hasMore: skip + posts.length < total };
     }
 
-    async getUserPosts(username: string) {
+    async getUserPosts(username: string, page: number = 1, limit: number = 20) {
         const user = await User.findOne({ username });
         if (!user) throw new Error("User not found");
 
-        return await Post.find({ user: user._id })
-            .sort({ createdAt: -1 })
-            .populate({
-                path: "user",
-                select: "-password",
-            })
-            .populate({
-                path: "comments.user",
-                select: "-password",
-            });
+        const skip = (page - 1) * limit;
+        const filter = { user: user._id };
+        const [posts, total] = await Promise.all([
+            Post.find(filter)
+                .sort({ createdAt: -1 })
+                .skip(skip)
+                .limit(limit)
+                .populate({ path: "user", select: "-password" })
+                .populate({ path: "comments.user", select: "-password" }),
+            Post.countDocuments(filter),
+        ]);
+        return { posts, total, page, limit, hasMore: skip + posts.length < total };
     }
 
     async rePost(originalPostId: string, userId: string) {
@@ -166,16 +187,11 @@ class PostService {
         const { text, img } = originalPost;
         if (!text && !img) throw new Error("No text or image to repost.");
 
-        let newImgUrl = null;
-        if (img) {
-            const uploadedResponse = await cloudinary.uploader.upload(img);
-            newImgUrl = uploadedResponse.secure_url;
-        }
-
+        // Reuse the existing Cloudinary URL — no need to re-upload
         const newPost = new Post({
             user: userId,
             text: text || "",
-            img: newImgUrl || "",
+            img: img || "",
         });
 
         await newPost.save();

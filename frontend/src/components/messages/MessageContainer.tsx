@@ -123,7 +123,7 @@ const MessageContainer = ({ selectedConversation, onBack }: MessageContainerProp
 					))
 				)}
 
-				{!isLoading && messages?.length === 0 && (
+				{!isLoading && (!messages || messages.length === 0) && (
 					<div className='flex flex-col items-center justify-center h-full text-center space-y-4'>
 						<div className='p-4 bg-emerald-500/10 rounded-2xl'>
 							<span className='text-2xl'>👋</span>

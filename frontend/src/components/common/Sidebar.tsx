@@ -68,100 +68,105 @@ const Sidebar = () => {
 	}, [searchQuery]);
 
 	const navItems = [
-		{ icon: MdHomeFilled, label: "Home", href: "/", active: location.pathname === "/" },
-		{ icon: MdExplore, label: "Explore", href: "/", active: false },
-		{ icon: IoNotifications, label: "Notifications", href: "/notifications", active: location.pathname === "/notifications" },
-		{ icon: IoChatbubbleEllipses, label: "Messages", href: "/messages", active: location.pathname === "/messages" },
-		{ icon: FaUser, label: "Profile", href: `/profile/${authUser?.username}`, active: location.pathname === `/profile/${authUser?.username}` },
+		{ icon: MdHomeFilled, label: "Home", href: "/", active: location.pathname === "/" && !showOverlay },
+		{ icon: MdExplore, label: "Explore", href: "#", active: showOverlay },
+		{ icon: IoNotifications, label: "Notifications", href: "/notifications", active: location.pathname === "/notifications" && !showOverlay },
+		{ icon: IoChatbubbleEllipses, label: "Messages", href: "/messages", active: location.pathname === "/messages" && !showOverlay },
+		{ icon: FaUser, label: "Profile", href: `/profile/${authUser?.username}`, active: location.pathname === `/profile/${authUser?.username}` && !showOverlay },
 	];
 
 	return (
-		<div className='flex flex-col h-screen sticky top-0 px-6 py-8 w-full select-none'>
-			<div className='flex items-center gap-4 px-2 mb-10 group cursor-pointer'>
-				<motion.div
-					whileHover={{ rotate: 5, scale: 1.05 }}
-					whileTap={{ scale: 0.95 }}
-					className='w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-900/20'
-				>
-					<X2Svg className='w-7 h-7 fill-white' />
-				</motion.div>
-				<div className='hidden lg:flex flex-col'>
-					<span className='text-2xl font-bold text-white tracking-tight leading-none'>
-						Sphere
-					</span>
-					<span className='text-[10px] font-bold text-blue-500 tracking-widest uppercase mt-1 opacity-80'>
-						Social Engine
-					</span>
-				</div>
-			</div>
-
-			<nav className='flex-grow space-y-3'>
-				{navItems.map((item) => {
-					const isSearch = item.label === "Explore";
-					const content = (
+		<>
+			<div className='flex flex-col h-screen sticky top-0 px-6 py-8 w-full select-none z-[100]'>
+				<div className='flex items-center gap-4 px-2 mb-10 group cursor-pointer'>
+					<Link to='/'>
 						<motion.div
-							whileHover={{ x: 5 }}
-							whileTap={{ scale: 0.98 }}
-							className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 group relative overflow-hidden
-                                ${item.active
-									? "bg-white/[0.08] text-white border border-white/10"
-									: "text-gray-400 hover:text-white hover:bg-white/[0.03] border border-transparent"}`}
+							whileHover={{ rotate: 5, scale: 1.05 }}
+							whileTap={{ scale: 0.95 }}
+							onClick={() => setOverlay(false)}
+							className='w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-900/20'
 						>
-							{item.active && (
-								<motion.div
-									layoutId="sidebar-active"
-									className="absolute inset-y-2 left-0 w-1 bg-blue-500 rounded-full"
-								/>
-							)}
-							<item.icon className={`w-7 h-7 transition-all duration-200 ${item.active ? "text-blue-500" : "group-hover:text-blue-400"}`} />
-							<span className={`text-lg font-bold hidden lg:block tracking-tight ${item.active ? "text-white" : "opacity-90"}`}>
-								{item.label}
-							</span>
+							<X2Svg className='w-7 h-7 fill-white' />
 						</motion.div>
-					);
-
-					return isSearch ? (
-						<div key={item.label} onClick={() => setOverlay(true)} className="cursor-pointer">
-							{content}
-						</div>
-					) : (
-						<Link key={item.label} to={item.href}>
-							{content}
-						</Link>
-					);
-				})}
-			</nav>
-
-			{authUser && (
-				<div className='mt-auto pt-8 border-t border-white/5'>
-					<motion.div
-						whileHover={{ backgroundColor: "rgba(255,255,255,0.05)" }}
-						className='flex items-center justify-between gap-3 p-4 rounded-xl transition-all duration-200'
-					>
-						<Link to={`/profile/${authUser.username}`} className='flex items-center gap-4 min-w-0'>
-							<div className="profile-ring">
-								<img
-									src={authUser.profileImg || "/avatar-placeholder.png"}
-									className='w-10 h-10 rounded-full object-cover ring-2 ring-black'
-									alt='profile'
-								/>
-							</div>
-							<div className='hidden lg:block min-w-0'>
-								<p className='text-base font-bold truncate leading-tight'>{authUser.fullName}</p>
-								<p className='text-xs font-medium text-gray-500 truncate mt-0.5'>@{authUser.username}</p>
-							</div>
-						</Link>
-						<motion.button
-							whileHover={{ scale: 1.1, color: "#f87171" }}
-							whileTap={{ scale: 0.9 }}
-							onClick={() => logout()}
-							className='p-2 text-gray-500 transition-colors'
-						>
-							<BiLogOut className='w-6 h-6' />
-						</motion.button>
-					</motion.div>
+					</Link>
+					<div className='hidden lg:flex flex-col'>
+						<span className='text-2xl font-bold text-white tracking-tight leading-none'>
+							Sphere
+						</span>
+						<span className='text-[10px] font-bold text-blue-500 tracking-widest uppercase mt-1 opacity-80'>
+							Social Engine
+						</span>
+					</div>
 				</div>
-			)}
+
+				<nav className='flex-grow space-y-3'>
+					{navItems.map((item) => {
+						const isSearch = item.label === "Explore";
+						const content = (
+							<motion.div
+								whileHover={{ x: 5 }}
+								whileTap={{ scale: 0.98 }}
+								className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 group relative overflow-hidden
+                                ${item.active
+										? "bg-blue-600/20 text-blue-500 border border-blue-500/30"
+										: "text-gray-400 hover:text-white hover:bg-white/[0.03] border border-transparent"}`}
+							>
+								{item.active && (
+									<motion.div
+										layoutId="sidebar-active"
+										className="absolute inset-y-2 left-0 w-1.5 bg-blue-500 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]"
+									/>
+								)}
+								<item.icon className={`w-7 h-7 transition-all duration-200 ${item.active ? "text-blue-500 scale-110" : "group-hover:text-blue-400"}`} />
+								<span className={`text-lg font-bold hidden lg:block tracking-tight ${item.active ? "text-white" : "opacity-90 grayscale group-hover:grayscale-0"}`}>
+									{item.label}
+								</span>
+							</motion.div>
+						);
+
+						return isSearch ? (
+							<button key={item.label} onClick={() => setOverlay(true)} className="w-full text-left">
+								{content}
+							</button>
+						) : (
+							<Link key={item.label} to={item.href} onClick={() => setOverlay(false)} className="block">
+								{content}
+							</Link>
+						);
+					})}
+				</nav>
+
+				{authUser && (
+					<div className='mt-auto pt-8 border-t border-white/5'>
+						<motion.div
+							whileHover={{ backgroundColor: "rgba(255,255,255,0.05)" }}
+							className='flex items-center justify-between gap-3 p-4 rounded-xl transition-all duration-200'
+						>
+							<Link to={`/profile/${authUser.username}`} className='flex items-center gap-4 min-w-0'>
+								<div className="profile-ring">
+									<img
+										src={authUser.profileImg || "/avatar-placeholder.png"}
+										className='w-10 h-10 rounded-full object-cover ring-2 ring-black'
+										alt='profile'
+									/>
+								</div>
+								<div className='hidden lg:block min-w-0'>
+									<p className='text-base font-bold truncate leading-tight'>{authUser.fullName}</p>
+									<p className='text-xs font-medium text-gray-500 truncate mt-0.5'>@{authUser.username}</p>
+								</div>
+							</Link>
+							<motion.button
+								whileHover={{ scale: 1.1, color: "#f87171" }}
+								whileTap={{ scale: 0.9 }}
+								onClick={() => logout()}
+								className='p-2 text-gray-500 transition-colors'
+							>
+								<BiLogOut className='w-6 h-6' />
+							</motion.button>
+						</motion.div>
+					</div>
+				)}
+			</div>
 
 			{/* Modern Search Overlay */}
 			<AnimatePresence>
@@ -170,14 +175,14 @@ const Sidebar = () => {
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
-						className='fixed inset-0 z-[100] flex items-start justify-center pt-20 px-4'
+						className='fixed inset-0 z-[90] flex items-start justify-center pt-20 px-4'
 						onClick={() => setOverlay(false)}
 					>
 						<motion.div
 							initial={{ scale: 0.9, opacity: 0 }}
 							animate={{ scale: 1, opacity: 1 }}
 							exit={{ scale: 0.9, opacity: 0 }}
-							className='absolute inset-0 bg-black/80 backdrop-blur-xl'
+							className='absolute inset-0 bg-black/60 backdrop-blur-2xl'
 						/>
 						<motion.div
 							initial={{ y: 20, opacity: 0 }}
@@ -209,7 +214,7 @@ const Sidebar = () => {
 											key={user._id}
 											to={`/profile/${user.username}`}
 											onClick={() => setOverlay(false)}
-											className='flex items-center gap-5 p-4 rounded-2xl hover:bg-white/[0.05] border border-transparent hover:border-white/5 transition-all duration-300 active:scale-[0.98] group'
+											className='flex items-center gap-5 p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all duration-300 active:scale-[0.98] group'
 										>
 											<div className="profile-ring opacity-50 group-hover:opacity-100 transition-opacity">
 												<img
@@ -234,7 +239,7 @@ const Sidebar = () => {
 					</motion.div>
 				)}
 			</AnimatePresence>
-		</div>
+		</>
 	);
 };
 

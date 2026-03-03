@@ -48,8 +48,10 @@ export const likeUnlikePost = async (req: Request, res: Response) => {
 
 export const getAllPosts = async (req: Request, res: Response) => {
 	try {
-		const posts = await postService.getAllPosts();
-		res.status(200).json(posts);
+		const page = parseInt(req.query.page as string) || 1;
+		const limit = parseInt(req.query.limit as string) || 20;
+		const result = await postService.getAllPosts(page, limit);
+		res.status(200).json(result);
 	} catch (error: any) {
 		logger.error(`Error in getAllPosts controller: ${error.message}`);
 		res.status(500).json({ error: "Internal server error" });
@@ -58,8 +60,10 @@ export const getAllPosts = async (req: Request, res: Response) => {
 
 export const getLikedPosts = async (req: Request, res: Response) => {
 	try {
-		const likedPosts = await postService.getLikedPosts(req.params.id as string);
-		res.status(200).json(likedPosts);
+		const page = parseInt(req.query.page as string) || 1;
+		const limit = parseInt(req.query.limit as string) || 20;
+		const result = await postService.getLikedPosts(req.params.id as string, page, limit);
+		res.status(200).json(result);
 	} catch (error: any) {
 		logger.error(`Error in getLikedPosts controller: ${error.message}`);
 		res.status(500).json({ error: "Internal server error" });
@@ -68,8 +72,10 @@ export const getLikedPosts = async (req: Request, res: Response) => {
 
 export const getFollowingPosts = async (req: Request, res: Response) => {
 	try {
-		const feedPosts = await postService.getFollowingPosts(req.user?._id as string);
-		res.status(200).json(feedPosts);
+		const page = parseInt(req.query.page as string) || 1;
+		const limit = parseInt(req.query.limit as string) || 20;
+		const result = await postService.getFollowingPosts(req.user?._id as string, page, limit);
+		res.status(200).json(result);
 	} catch (error: any) {
 		logger.error(`Error in getFollowingPosts controller: ${error.message}`);
 		res.status(500).json({ error: "Internal server error" });
@@ -78,8 +84,10 @@ export const getFollowingPosts = async (req: Request, res: Response) => {
 
 export const getUserPosts = async (req: Request, res: Response) => {
 	try {
-		const posts = await postService.getUserPosts(req.params.username as string);
-		res.status(200).json(posts);
+		const page = parseInt(req.query.page as string) || 1;
+		const limit = parseInt(req.query.limit as string) || 20;
+		const result = await postService.getUserPosts(req.params.username as string, page, limit);
+		res.status(200).json(result);
 	} catch (error: any) {
 		logger.error(`Error in getUserPosts controller: ${error.message}`);
 		res.status(500).json({ error: "Internal server error" });
